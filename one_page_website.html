@@ -4,86 +4,143 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>F3 dealership</title>
- <link rel="stylesheet" href="one_page_website.css" />
+
+  <!-- CSS then JS (defer) -->
+  <link rel="stylesheet" href="one_page_website.css" />
+  <script src="JS/one_page_website.js" defer></script>
 </head>
 <body>
 
   <!-- Navigation -->
-  <nav>
+  <nav class="site-nav">
     <a href="#home">Home</a>
     <a href="#gallery">Gallery</a>
     <a href="#contact">Contact</a>
     <a href="#video">Video</a>
   </nav>
 
-  <!-- Home Section -->
-  <section id="home">
+  <!-- Hero -->
+  <section id="home" class="section">
     <h1>Welcome to F3 dealership</h1>
-    <p>Your one-stop place for all vehicle types. We offer SUVs, Sedans, Trucks, and Vans. Explore our gallery below!</p>
-    <img src="images/F_logo.jpg.png" alt="We offer you the best!" width="300" />
-    <img src="images/3_logo.png.png" width="300" />
-    <figcaption>We offer you the best!</figcaption>
+    <p>Your one-stop place for all vehicle types. Explore our gallery below!</p>
+    <div class="logos">
+      <img src="images/F_logo.jpg" alt="F3 brand F logo" />
+      <img src="images/3_logo.jpg" alt="F3 brand 3 logo" />
+    </div>
+    <p class="tagline">We offer you the best!</p>
   </section>
 
-  <!-- Gallery Section -->
-  <section id="gallery">
+  <!-- Gallery -->
+  <section id="gallery" class="section">
     <h2>Vehicle Gallery</h2>
-    <div class="gallery-container">
-      <div class="vehicle">
-        <h3>SUVs</h3>
-        <img src="images/Vehicle_suv.jpg.jpg" alt="SUV Model 1" width="400" />
-      </div>
-      <div class="vehicle">
-        <h3>Sedans</h3>
-        <img src="images/Vehicle_sedan.jpg.jpg" alt="Sedan Model 1" width="300" />
-      </div>
-      <div class="vehicle">
-        <h3>Trucks</h3>
-        <img src="images/Vehivle_truck.jpg.jpg" alt="Truck Model 1" width="300" />
-      </div>
-      <div class="vehicle">
-        <h3>Vans</h3>
-        <img src="images/Vehicle_van.jpg.jpg" alt="Van Model 1" width="300" />
-      </div>
+    <div class="gallery">
+      <figure class="card">
+        <img
+          src="images/Vehicle_suv_thumb.jpg"
+          data-full="images/Vehicle_suv.jpg"
+          alt="SUV model"
+          loading="lazy"
+        />
+        <figcaption>SUVs</figcaption>
+      </figure>
+
+      <figure class="card">
+        <img
+          src="images/Vehicle_sedan_thumb.jpg"
+          data-full="images/Vehicle_sedan.jpg"
+          alt="Sedan model"
+          loading="lazy"
+        />
+        <figcaption>Sedans</figcaption>
+      </figure>
+
+      <figure class="card">
+        <img
+          src="images/Vehicle_truck_thumb.jpg"
+          data-full="images/Vehicle_truck.jpg"
+          alt="Truck model"
+          loading="lazy"
+        />
+        <figcaption>Trucks</figcaption>
+      </figure>
+
+      <figure class="card">
+        <img
+          src="images/Vehicle_van_thumb.jpg"
+          data-full="images/Vehicle_van.jpg"
+          alt="Van model"
+          loading="lazy"
+        />
+        <figcaption>Vans</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- Contact Form Section -->
-  <section id="contact">
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+  <span class="close">&times;</span>
+  <img class="lightbox-content" id="lightbox-img" alt="Expanded view" />
+</div>
+
+
+  <!-- Contact -->
+  <section id="contact" class="section">
     <h2>Contact Us</h2>
-    <form action="/submit" method="POST">
-      <label for="name">Your Name:</label><br />
-      <input type="text" id="name" name="name" required /><br /><br />
-
-      <label for="email">Your Email:</label><br />
-      <input type="email" id="email" name="email" required /><br /><br />
-
-      <label for="phone">Your Phone Number:</label><br />
-      <input type="tel" id="phone" name="phone" placeholder="e.g. +1234567890" required /><br /><br />
-
-      <label for="message">Your Message:</label><br />
-      <textarea id="message" name="message" rows="4" required></textarea><br /><br />
-
+    <form class="contact-form" novalidate>
+      <label>
+        <span class="sr-only">Your Name</span>
+        <input type="text" name="name" placeholder="Your Name" required />
+      </label>
+      <label>
+        <span class="sr-only">Your Email</span>
+        <input type="email" name="email" placeholder="Your Email" required />
+      </label>
+      <label>
+        <span class="sr-only">Your Phone Number</span>
+        <input type="tel" name="phone" placeholder="Your Phone Number" required />
+      </label>
+      <label class="full">
+        <span class="sr-only">Your Message</span>
+        <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+      </label>
       <button type="submit">Submit</button>
+      <p class="form-note" aria-live="polite"></p>
     </form>
   </section>
 
-  <!-- Video Section -->
-  <section id="video">
+  <!-- Video -->
+  <section id="video" class="section">
     <h2>Car Feature Video</h2>
-    <iframe
-      width="560"
-      height="315"
-      src="https://youtube.com/embed/k5zA6pyUoQs"
-      frameborder="0"
-      allowfullscreen
-    ></iframe>
+    <div class="video-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/k5zA6pyUoQs"
+        title="Car Feature Video"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
   </section>
 
-  <!-- Footer Section -->
-  <footer>
+  <footer class="site-footer">
     <p>© 2025 F3 dealership. All rights reserved.</p>
   </footer>
+
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
